@@ -20,10 +20,10 @@
 
 ### 方式一：上传 `site` 目录内容（最简单）
 
-1. 在 GitHub 新建仓库（例如 `xigai-quiz`）
+1. 在 GitHub 新建仓库
 2. 把 `site/` 里的全部文件（`index.html`、`css/`、`js/`、`.nojekyll`）上传到仓库根目录
 3. 仓库 `Settings → Pages`，Source 选择 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`，保存
-4. 等 1 分钟左右，访问 `https://<你的用户名>.github.io/xigai-quiz/`
+4. 等 1 分钟左右，访问 `https://hryim233.github.io/The-Panoramic-of-XJTSCCNE_Multiple-Choice-Question-Practice-Tool/`
 
 ### 方式二：推送整个项目，用 Actions 自动发布
 
