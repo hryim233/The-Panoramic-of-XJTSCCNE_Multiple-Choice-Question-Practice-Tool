@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>习概选择题刷题 · 540题</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">习</span>
+    <div><h1>习概选择题刷题</h1><p id="subtitle">习近平新时代中国特色社会主义思想概论 · 18章题库</p></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="practice">📝 刷题</button>
+    <button class="tab" data-view="wrong">❌ 错题本 <span class="badge" id="wrongBadge">0</span></button>
+    <button class="tab" data-view="stats">📊 统计</button>
+    <button class="tab" data-view="settings">⚙️ 设置</button>
+  </nav>
+</header>
+
+<main>
+<!-- ========== 刷题 ========== -->
+<section class="view active" id="view-practice">
+  <div class="panel" id="setupPanel">
+    <h2>选择题库范围与模式</h2>
+    <div class="setup-block">
+      <div class="block-head"><strong>章节</strong>
+        <span class="mini-actions">
+          <button class="link-btn" id="selAll">全选</button>
+          <button class="link-btn" id="selNone">清空</button>
+          <button class="link-btn" id="selWrongOnly">只选有错题的章节</button>
+        </span>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </div>
+    <div class="setup-block two-col">
+      <div>
+        <div class="block-head"><strong>题型</strong></div>
+        <label class="check"><input type="checkbox" id="typeSingle" checked><span>单选题</span></label>
+        <label class="check"><input type="checkbox" id="typeMulti" checked><span>多选题</span></label>
+      </div>
+      <div>
+        <div class="block-head"><strong>选项数量</strong></div>
+        <label class="radio"><input type="radio" name="countMode" value="all" checked><span>全部题目</span></label>
+        <label class="radio"><input type="radio" name="countMode" value="num"><span>随机抽 </span><input type="number" id="randCount" min="1" max="540" value="30" class="num-input"><span> 题</span></label>
+      </div>
+    </div>
+    <div class="setup-block two-col">
+      <div>
+        <div class="block-head"><strong>顺序</strong></div>
+        <label class="radio"><input type="radio" name="orderMode" value="orig" checked><span>按题库原序</span></label>
+        <label class="radio"><input type="radio" name="orderMode" value="shuf"><span>打乱顺序</span></label>
+      </div>
+      <div>
+        <div class="block-head"><strong>交卷方式</strong></div>
+        <label class="radio"><input type="radio" name="submitMode" id="submitInstant" value="instant" checked><span>逐题即时批改</span></label>
+        <label class="radio"><input type="radio" name="submitMode" id="submitExam" value="exam"><span>整批交卷（试卷模式）</span></label>
+      </div>
+    </div>
+    <button class="btn primary big" id="startBtn">开始刷题</button>
+    <p class="hint" id="poolHint"></p>
+  </div>
+
+  <div class="panel hidden" id="quizPanel">
+    <div class="quiz-head">
+      <div class="progress-wrap">
+        <div class="progress-text" id="progressText"></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+      <div class="score-chip" id="scoreChip"></div>
+    </div>
+    <div id="questionArea"></div>
+    <div class="q-nav" id="qNav"></div>
+    <div class="quiz-foot" id="quizFoot"></div>
+  </div>
+
+  <div class="panel hidden" id="resultPanel">
+    <h2 id="resultTitle"></h2>
+    <div class="result-grid" id="resultGrid"></div>
+    <div class="result-list" id="resultList"></div>
+    <div class="row-actions">
+      <button class="btn" id="retryWrongInBatch">重做本批错题</button>
+      <button class="btn primary" id="backToSetup">返回选题</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 错题本 ========== -->
+<section class="view" id="view-wrong">
+  <div class="panel">
+    <h2>错题本</h2>
+    <p class="muted" id="wrongSummary"></p>
+    <div class="toolbar">
+      <select id="wrongFilter" class="select"></select>
+      <button class="btn primary" id="drillWrong">开始刷错题</button>
+      <button class="btn danger-outline" id="clearWrong">清空错题本</button>
+    </div>
+    <div id="wrongList"></div>
+  </div>
+</section>
+
+<!-- ========== 统计 ========== -->
+<section class="view" id="view-stats">
+  <div class="panel">
+    <h2>学习统计</h2>
+    <div class="stat-cards" id="statCards"></div>
+    <h3>各章正确率</h3>
+    <div id="chapterStats"></div>
+    <h3>最近作答</h3>
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+</section>
+
+<!-- ========== 设置 ========== -->
+<section class="view" id="view-settings">
+  <div class="panel">
+    <h2>数据管理</h2>
+    <p class="muted">所有记录仅保存在本浏览器 localStorage 中，不会上传到任何服务器。</p>
+    <div class="toolbar">
+      <button class="btn" id="exportBtn">导出进度 (JSON)</button>
+      <label class="btn file-label">导入进度<input type="file" id="importFile" accept=".json" hidden></label>
+      <button class="btn danger-outline" id="resetBtn">重置全部数据</button>
+    </div>
+    <h3>使用说明</h3>
+    <ul class="help">
+      <li><b>刷题</b>：选择题库范围后开始；即时模式下选中答案立刻判对错，错题自动进入错题本；答对两遍后可从错题本毕业（可在设置调整）。</li>
+      <li><b>试卷模式</b>：整批作答后一次性交卷批改，显示每题解析与正确答案。</li>
+      <li><b>错题本</b>：支持按章节筛选、直接重做错题；连续答对 N 次自动移出（默认 2 次）。</li>
+      <li><b>键盘快捷键</b>：A–D 选择选项，Enter 确认/下一题，← → 翻题。</li>
+    </ul>
+    <div class="setup-block">
+      <div class="block-head"><strong>错题毕业条件</strong></div>
+      <label class="inline">连续答对 <input type="number" id="graduateN" min="1" max="5" class="num-input"> 次后移出错题本</label>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
