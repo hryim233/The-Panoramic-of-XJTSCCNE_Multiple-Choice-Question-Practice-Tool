@@ -18,7 +18,7 @@
 
 ## 在线使用
 
-地址入口 `https://hryim233.github.io/Xigai-Quiz/`
+地址入口 `https://hryim233.github.io/Xigai-Quiz/`。
 
 ## 目录结构
 
