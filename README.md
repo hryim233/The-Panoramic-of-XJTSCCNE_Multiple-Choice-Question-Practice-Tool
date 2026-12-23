@@ -29,7 +29,4 @@ css/style.css       # 样式
 js/
 ├── questions.js    # 题库数据（540 题，由源 docx 提取生成）
 └── app.js          # 刷题 / 错题本 / 统计 / 本地存储逻辑
-extract.py          # 从 docx 源题库重新生成 js/questions.js 的脚本
-.github/workflows/pages.yml  # GitHub Actions 自动部署配置
-习近平新时代中国特色社会主义思想概论-18章练习题与标准答案.docx  # 原始题库
 ```
